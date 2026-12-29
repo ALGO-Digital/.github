@@ -11,7 +11,7 @@ jobs:
   github-metrics:
     runs-on: ubuntu-latest
     steps:
-      - name: Gerar painel de métricas
+      - name: Gerar painel de métricas 2D
         uses: lowlighter/metrics@latest
         with:
           filename: profile/github-metrics.svg
@@ -22,8 +22,8 @@ jobs:
           base: ""
           config_display: large
           config_timezone: America/Sao_Paulo
-          plugin_isocalendar: yes
-          plugin_isocalendar_duration: half-year
+          plugin_calendar: yes
+          plugin_calendar_limit: 1
           plugin_languages: yes
           plugin_languages_limit: 6
           plugin_languages_sections: most-used
