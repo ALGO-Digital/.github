@@ -8,22 +8,27 @@ permissions:
   contents: write
 
 jobs:
-  github-metrics:
+  update-metrics:
     runs-on: ubuntu-latest
     steps:
-      - name: Gerar painel de métricas 2D
-        uses: lowlighter/metrics@latest
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
         with:
-          filename: profile/github-metrics.svg
-          token: ${{ secrets.METRICS_TOKEN }}
-          committer_token: ${{ secrets.GITHUB_TOKEN }}
-          user: GracianoALGO
-          template: classic
-          base: ""
-          config_display: large
-          config_timezone: America/Sao_Paulo
-          plugin_calendar: yes
-          plugin_calendar_limit: 1
-          plugin_languages: yes
-          plugin_languages_limit: 6
-          plugin_languages_sections: most-used
+          node-version: "20"
+
+      - name: Gerar SVGs de métricas (Dark e Light)
+        env:
+          METRICS_TOKEN: ${{ secrets.METRICS_TOKEN }}
+          GITHUB_USERNAME: GracianoALGO
+        run: node .github/scripts/generate-metrics.mjs
+
+      - name: Salvar arquivos atualizados
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile/metrics-dark.svg profile/metrics-light.svg
+          git diff --cached --quiet || git commit -m "chore: atualizar métricas de desenvolvimento"
+          git push
