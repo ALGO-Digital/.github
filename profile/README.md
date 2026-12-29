@@ -9,6 +9,14 @@ Engenharia de software e produtos digitais.
 
 <br />
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./metrics-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./metrics-light.svg" />
+  <img alt="Métricas de Desenvolvimento da ALGO Digital" src="./metrics-dark.svg" width="100%" />
+</picture>
+
+<br />
+
 ### Stack Principal
 
 ![TypeScript](https://img.shields.io/badge/TypeScript-161b22?style=flat-square&logo=typescript&logoColor=3178C6)
@@ -17,13 +25,5 @@ Engenharia de software e produtos digitais.
 ![PHP](https://img.shields.io/badge/PHP-161b22?style=flat-square&logo=php&logoColor=777BB4)
 ![HTML5](https://img.shields.io/badge/HTML5-161b22?style=flat-square&logo=html5&logoColor=E34F26)
 ![CSS](https://img.shields.io/badge/CSS-161b22?style=flat-square&logo=css&logoColor=663399)
-
-<br />
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./metrics-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./metrics-light.svg" />
-  <img alt="Métricas de Desenvolvimento da ALGO Digital" src="./metrics-dark.svg" width="100%" />
-</picture>
 
 </div>
