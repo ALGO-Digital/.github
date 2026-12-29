@@ -23,7 +23,7 @@ jobs:
         env:
           METRICS_TOKEN: ${{ secrets.METRICS_TOKEN }}
           GITHUB_USERNAME: GracianoALGO
-        run: node scripts/generate-metrics.mjs
+        run: node .github/scripts/generate-metrics.mjs
 
       - name: Salvar arquivos atualizados
         run: |
